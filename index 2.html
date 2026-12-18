@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7598B5">
+  <title>Какой характерологический стиль влияет на вашу жизнь?</title>
+  <style>
+    :root{--blue:#7598B5;--blue-dark:#45677f;--ink:#26333c;--muted:#65737d;--paper:#f8f7f4;--white:#fff;--line:#e4e8e9;--soft-blue:#edf3f7;--soft-beige:#f3efe8;--shadow:0 16px 48px rgba(37,57,70,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}button{font:inherit}.page{width:min(100% - 32px,780px);margin:0 auto;padding:28px 0 64px}
+    .hero{background:linear-gradient(135deg,#7598B5,#6688a4);color:#fff;border-radius:26px;padding:clamp(27px,6vw,52px);box-shadow:var(--shadow);margin-bottom:20px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:750;opacity:.88;margin:0 0 14px}h1{font-size:clamp(29px,5vw,43px);line-height:1.13;margin:0 0 16px;letter-spacing:-.035em}.hero p{max-width:640px;margin:0;font-size:16px;opacity:.97}
+    .notice{background:var(--soft-beige);border-radius:16px;padding:16px 19px;color:#5c5a54;font-size:14px;margin:0 0 20px}.intro-card,.question-card,.result-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:clamp(21px,4vw,31px);box-shadow:0 5px 20px rgba(37,57,70,.035)}.intro-card h2{font-size:23px;line-height:1.25;margin:0 0 10px}.intro-card p{color:var(--muted);margin:8px 0}.intro-points{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.intro-point{background:#f7f9fa;border-radius:13px;padding:13px;font-size:13px;color:#52616b}.intro-point strong{display:block;color:var(--blue-dark);font-size:15px;margin-bottom:3px}
+    .progress-wrap{margin:24px 2px 18px}.progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:8px}.progress{height:7px;background:#e8ecee;border-radius:20px;overflow:hidden}.progress>div{height:100%;width:0;background:var(--blue);border-radius:20px;transition:width .25s ease}.step-dots{display:flex;gap:5px;margin-top:12px}.step-dots span{height:4px;flex:1;background:#e5e9eb;border-radius:9px}.step-dots span.done{background:var(--blue)}
+    .section-label{color:var(--blue-dark);font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;margin:0 0 9px}.question-number{color:var(--blue);font-size:12px;font-weight:800;margin-bottom:8px}.question-title{font-size:clamp(19px,3vw,23px);line-height:1.38;font-weight:750;margin:0 0 20px}.answers{display:grid;gap:10px}.answer{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;font-size:14px;line-height:1.5}.answer:hover{border-color:#9ab1c2;background:#fafcfd}.answer:has(input:checked){border-color:var(--blue);background:var(--soft-blue);box-shadow:inset 0 0 0 1px var(--blue)}.answer input{accent-color:var(--blue-dark);margin:4px 0 0;flex:0 0 auto;width:16px;height:16px}.answer-letter{color:var(--blue-dark);font-weight:850;min-width:16px}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.action-right{display:flex;gap:9px}.btn{border:0;border-radius:999px;padding:12px 21px;cursor:pointer;background:var(--blue);color:#fff;font-weight:750;transition:.15s}.btn:hover{background:var(--blue-dark);transform:translateY(-1px)}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.btn.secondary{background:transparent;color:var(--blue-dark);border:1px solid #cbd7df}.btn.secondary:hover{background:var(--soft-blue)}.error{color:#a34545;font-size:14px;margin:12px 0 0}.hidden{display:none!important}.helper{color:var(--muted);font-size:12px;margin:13px 0 0}
+    #result{margin-top:24px}.result-hero{background:var(--soft-blue);border-radius:22px;padding:clamp(23px,5vw,36px);margin-bottom:16px}.result-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--blue-dark);font-weight:800;margin:0 0 8px}.result-hero h2{font-size:clamp(25px,4vw,35px);line-height:1.2;margin:0 0 10px}.result-hero>p{margin:0;color:#53636e}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.metric{background:rgba(255,255,255,.72);padding:15px;border-radius:14px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:21px;color:var(--blue-dark);margin-top:3px}.score-list{display:grid;gap:12px;margin-top:20px}.score-row{display:grid;grid-template-columns:minmax(105px,145px) 1fr 26px;gap:10px;align-items:center;font-size:13px}.score-track{height:9px;background:#dce5eb;border-radius:20px;overflow:hidden}.score-fill{height:100%;background:var(--blue);border-radius:20px}.score-value{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.result-card{margin:15px 0}.result-card h3{font-size:22px;line-height:1.25;margin:0 0 7px}.result-card h4{margin:19px 0 6px;font-size:15px}.result-card p{margin:8px 0}.focus{color:var(--blue-dark);font-weight:700;font-size:14px;margin:0 0 15px}.rank-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-dark);background:var(--soft-blue);padding:5px 9px;border-radius:999px;margin-bottom:11px}.domain-grid{display:grid;gap:12px;margin-top:15px}.domain-card{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fff}.domain-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.domain-top strong{font-size:15px}.domain-top span{font-size:12px;color:var(--blue-dark);font-weight:750}.domain-bars{display:grid;gap:7px;margin:12px 0}.domain-bar{display:grid;grid-template-columns:100px 1fr 16px;gap:8px;align-items:center;font-size:11px;color:var(--muted)}.domain-bar .track{height:6px;background:#edf0f1;border-radius:8px;overflow:hidden}.domain-bar .track i{display:block;height:100%;background:#91aabd;border-radius:8px}.chosen-answer{border-left:3px solid #9ab1c2;padding:8px 0 8px 12px;margin:9px 0;color:#4d5b64;font-size:13px}.chosen-answer b{color:var(--blue-dark);font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:3px}.reflection{background:#f7f9fa;border-radius:14px;padding:15px;margin-top:16px}.reflection strong{color:var(--blue-dark)}.consult{background:var(--soft-beige);border-radius:20px;padding:clamp(23px,5vw,36px);margin-top:20px}.consult h3{margin:0 0 10px;font-size:23px;line-height:1.25}.consult p{margin:9px 0}.consult ul{padding-left:20px}.consult li{margin:6px 0}.cta{display:inline-block;margin-top:12px;background:var(--blue);color:#fff;text-decoration:none;padding:13px 21px;border-radius:999px;font-weight:750}.cta:hover{background:var(--blue-dark)}.fine-print{color:var(--muted);font-size:12px;margin-top:18px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    @media(max-width:600px){.page{width:min(100% - 20px,780px);padding-top:12px}.hero{border-radius:19px}.intro-points{grid-template-columns:1fr;gap:7px}.intro-point{padding:10px 12px}.actions{align-items:stretch}.action-right{flex:1}.action-right .btn{flex:1}.btn{padding:12px 15px}.score-row{grid-template-columns:105px 1fr 22px;gap:7px;font-size:12px}.result-grid{grid-template-columns:1fr 1fr}.domain-bar{grid-template-columns:88px 1fr 14px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Тест для самопознания</p>
+      <h1>Какой характерологический стиль влияет на вашу жизнь?</h1>
+      <p>15 вопросов о близости, самооценке и работе. В результате вы увидите не только ведущие тенденции, но и то, в каких сферах они чаще проявляются в ваших ответах.</p>
+    </header>
+    <div class="notice">Это авторский инструмент для саморефлексии, а не валидизированный психодиагностический тест. Он не устанавливает диагноз и не определяет уровень личностной организации. Выбирайте то, что чаще соответствует вашим привычным реакциям, а не то, что кажется правильным.</div>
+
+    <section id="welcome" class="intro-card">
+      <h2>Посмотрите на свои привычные реакции</h2>
+      <p>В тесте пять возможных характерологических тенденций. Вопросы затрагивают три области жизни: отношения, отношение к себе и профессиональную реализацию.</p>
+      <div class="intro-points">
+        <div class="intro-point"><strong>15 вопросов</strong>Один вопрос на экране</div>
+        <div class="intro-point"><strong>3 сферы жизни</strong>Отношения, самооценка, работа</div>
+        <div class="intro-point"><strong>Личная карта</strong>Распределение ваших ответов</div>
+      </div>
+      <button class="btn" id="startBtn" type="button">Начать тест</button>
+      <p class="helper">Ответы сохраняются в этом браузере, поэтому вы сможете продолжить, если случайно закроете страницу.</p>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta"><span id="progressText">Вопрос 1 из 15</span><span id="progressPercent">0%</span></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="step-dots" id="stepDots" aria-hidden="true"></div>
+      </div>
+      <article class="question-card" aria-live="polite">
+        <p class="section-label" id="questionSection"></p>
+        <div class="question-number" id="questionNumber"></div>
+        <h2 class="question-title" id="questionTitle"></h2>
+        <div class="answers" id="answerOptions" role="radiogroup"></div>
+        <p class="error hidden" id="errorMessage">Выберите один вариант, чтобы продолжить.</p>
+      </article>
+      <div class="actions">
+        <button class="btn secondary" id="backBtn" type="button">Назад</button>
+        <div class="action-right">
+          <button class="btn" id="nextBtn" type="button" disabled>Далее</button>
+          <button class="btn hidden" id="finishBtn" type="button" disabled>Получить результат</button>
+        </div>
+      </div>
+      <p class="helper">Вы можете вернуться к предыдущему вопросу и изменить ответ.</p>
+    </section>
+
+    <section id="result" class="hidden" aria-live="polite"></section>
+    <div class="footer">Тест создан для ознакомления и саморефлексии</div>
+  </main>
+<script>
+const styles = {
+  A: {
+    name: "Депрессивный характерологический стиль",
+    focus: "Внутренний фокус: собственная ценность, принятие и страх потерять отношения.",
+    intro: "Вы можете быть человеком, который много внимания уделяет потребностям окружающих, старается не причинять неудобств и часто берёт на себя ответственность за эмоциональное состояние других людей. При этом к себе вы можете относиться гораздо строже, чем к окружающим.",
+    relationships: "Вы склонны глубоко привязываться и много вкладываться в близость. Вам важно чувствовать, что вы нужны и дороги другому человеку. Если партнёр недоволен, отдаляется или ведёт себя холоднее, вы можете первым делом искать причину в себе. Иногда вам бывает сложно признать собственное недовольство, потому что вы боитесь обидеть человека или испортить отношения.",
+    self: "Вы можете замечать свои ошибки гораздо быстрее, чем достижения. Даже когда окружающие довольны вами, внутри может сохраняться ощущение, что вы недостаточно старались или могли сделать больше. Вам бывает трудно принимать похвалу и признавать собственную ценность без дополнительных достижений.",
+    work: "Вы можете быть ответственным и вовлечённым специалистом, которому важно приносить пользу. Однако склонность к самокритике и чувство вины могут мешать отстаивать свои интересы, отказывать в дополнительных задачах и признавать собственные заслуги.",
+    consult: [
+      "Почему вы берёте на себя ответственность за чувства и реакции других людей.",
+      "Как отличать реальную ответственность от привычки обвинять себя.",
+      "Почему вам бывает сложно отстаивать свои потребности.",
+      "Как формировать самооценку, которая меньше зависит от одобрения окружающих."
+    ]
+  },
+  B: {
+    name: "Обсессивный характерологический стиль",
+    focus: "Внутренний фокус: контроль, правильность и ответственность.",
+    intro: "Вы можете быть человеком, которому важно понимать, что происходит, на что можно рассчитывать и как избежать ошибок. Вам свойственны организованность, аналитичность и стремление делать качественно. При этом желание всё предусмотреть иногда превращается в источник постоянного напряжения.",
+    relationships: "Вам важно, чтобы партнёр был надёжным, последовательным и выполнял договорённости. Вы можете раздражаться, когда другой человек действует импульсивно, не думает о последствиях или не соблюдает ваши представления о порядке. Иногда желание разобраться и найти решение мешает просто прожить эмоции и услышать другого человека.",
+    self: "Вы можете оценивать себя через достижения, компетентность и способность справляться с задачами. Ошибки воспринимаются болезненно, а отдых может сопровождаться ощущением, что вы недостаточно сделали. Даже достигнув результата, вы можете быстро переключаться на следующий пункт, который необходимо улучшить.",
+    work: "Вы способны глубоко погружаться в задачи, тщательно анализировать информацию и добиваться высокого качества. Однако перфекционизм, чрезмерный контроль и страх допустить ошибку могут мешать делегировать, завершать задачи и принимать решения в условиях неопределённости.",
+    consult: [
+      "Почему вам трудно отпускать контроль.",
+      "Как отличать ответственность от чрезмерных требований к себе.",
+      "Что стоит за страхом ошибок и несовершенства.",
+      "Как научиться принимать решения без бесконечных проверок и сомнений."
+    ]
+  },
+  C: {
+    name: "Нарциссический характерологический стиль",
+    focus: "Внутренний фокус: самоценность, признание и переживание стыда.",
+    intro: "Вам может быть важно чувствовать, что у вас есть способности, потенциал и возможности для большего. Вы можете стремиться к развитию, высоким результатам и признанию своих достоинств. При этом за уверенностью в себе иногда скрывается чувствительность к оценке окружающих.",
+    relationships: "Вам важно, чтобы партнёр видел ваши достоинства, интересовался вами и относился с уважением. Обесценивание, равнодушие и критика могут вызывать сильную эмоциональную реакцию. Иногда бывает сложно признавать собственную неправоту или показывать партнёру свои уязвимые стороны.",
+    self: "Самооценка может заметно зависеть от успехов, признания и сравнения себя с другими. Когда вы добиваетесь результата, появляется ощущение собственной значимости. Но неудача или отсутствие ожидаемого признания могут вызывать стыд, раздражение и сомнения в себе.",
+    work: "Вы можете быть амбициозным человеком, которому важно развиваться и реализовывать способности. Вам могут подходить задачи, где есть возможность проявить самостоятельность и увидеть значимый результат. Однако сравнение с другими, страх оказаться недостаточно успешным и чувствительность к критике способны создавать дополнительное напряжение.",
+    consult: [
+      "Почему признание окружающих так сильно влияет на ваше самочувствие.",
+      "Что происходит с вами, когда вы сталкиваетесь с неудачей.",
+      "Как переживать критику, не разрушая представление о себе.",
+      "Как формировать более устойчивое чувство собственной ценности."
+    ]
+  },
+  D: {
+    name: "Шизоидный характерологический стиль",
+    focus: "Внутренний фокус: автономия, личное пространство и безопасность.",
+    intro: "Вам может быть важно сохранять внутреннюю независимость, иметь собственное пространство и возможность самостоятельно распоряжаться своим временем. Вы можете быть человеком с богатым внутренним миром, которому необходимо время на размышления и восстановление.",
+    relationships: "Вы можете нуждаться в близости, но одновременно испытывать дискомфорт от чрезмерной эмоциональной вовлечённости. Вам важно, чтобы партнёр уважал ваши границы и не требовал постоянного подтверждения чувств. Иногда вы можете отдаляться не потому, что человек вам безразличен, а потому, что близость начинает восприниматься как ограничение свободы.",
+    self: "Вам может быть непросто опираться на внешнюю оценку. При этом собственные желания, чувства и потребности иногда остаются недостаточно понятными даже для вас самих. Вы можете хорошо понимать себя через размышления, но испытывать сложности с выражением переживаний другим людям.",
+    work: "Вам может быть комфортнее работать самостоятельно, погружаться в интересные задачи и иметь свободу действий. Постоянные совещания, необходимость поддерживать социальные контакты и жёсткий контроль могут утомлять.",
+    consult: [
+      "Как сочетать потребность в автономии с желанием близких отношений.",
+      "Почему бывает сложно выражать свои чувства и потребности.",
+      "Как замечать собственные желания, а не только анализировать происходящее.",
+      "Как выстраивать отношения, в которых можно сохранять себя и оставаться близким человеком."
+    ]
+  },
+  E: {
+    name: "Истерический характерологический стиль",
+    focus: "Внутренний фокус: эмоциональная значимость, внимание и близость.",
+    intro: "Вы можете быть человеком, который ярко переживает эмоции, тонко чувствует отношения между людьми и нуждается в эмоциональном отклике. Для вас может быть особенно важно ощущать, что вас замечают, вами интересуются и вы занимаете особенное место в жизни близких людей.",
+    relationships: "Вы можете быстро эмоционально вовлекаться, ценить романтику и яркие проявления чувств. Когда партнёр становится менее внимательным, вам может быть сложно сохранять спокойствие. Вы можете сильнее добиваться близости, пытаться вернуть интерес или сомневаться в собственной привлекательности.",
+    self: "Ощущение собственной привлекательности и значимости может сильно зависеть от реакции окружающих. Внимание и интерес помогают чувствовать себя увереннее, а равнодушие или отсутствие эмоционального отклика могут вызывать тревогу и сомнения.",
+    work: "Вам может нравиться деятельность, в которой есть общение, эмоциональная отдача и возможность проявлять себя. Однообразие и отсутствие интереса со стороны окружающих могут снижать мотивацию. При этом вы способны хорошо чувствовать людей, создавать контакт и вовлекать других в совместную деятельность.",
+    consult: [
+      "Почему вам так важно получать эмоциональное подтверждение своей значимости.",
+      "Как справляться с тревогой, когда другой человек становится менее внимательным.",
+      "Как отличать собственные желания от стремления понравиться.",
+      "Как выстраивать близость, сохраняя устойчивое отношение к себе."
+    ]
+  }
+};
+
+const questions = [
+  { section: "Отношения", title: "Когда близкий человек становится холоднее или отдаляется, что вы чаще всего чувствуете?", options: [
+    ["A","Начинаю думать, что сделала что-то не так, и переживаю, что меня могут разлюбить."],
+    ["B","Хочу разобраться, что произошло, найти причину и понять, как исправить ситуацию."],
+    ["C","Чувствую себя недооценённой, мне неприятно, что человек позволяет себе так со мной обращаться."],
+    ["D","Мне хочется отстраниться и побыть одной. Чужая эмоциональность в такие моменты утомляет."],
+    ["E","Начинаю сильнее нуждаться во внимании, хочу вернуть прежнюю близость и эмоциональный контакт."]
+  ]},
+  { section: "Отношения", title: "Что чаще всего вызывает у вас недовольство в отношениях?", options: [
+    ["A","Ощущение, что я вкладываюсь больше, чем получаю, и недостаточно важна для другого человека."],
+    ["B","Безответственность, непоследовательность и ситуации, когда нельзя положиться на партнёра."],
+    ["C","Отсутствие восхищения, интереса и признания моих качеств."],
+    ["D","Когда от меня требуют слишком много близости, внимания и постоянного участия."],
+    ["E","Когда отношения становятся скучными, исчезают эмоции, романтика и ощущение особенной связи."]
+  ]},
+  { section: "Отношения", title: "Если в отношениях возникает конфликт, вы обычно:", options: [
+    ["A","Долго переживаю произошедшее, могу винить себя и пытаться восстановить мир."],
+    ["B","Хочу спокойно обсудить проблему, разобраться в деталях и найти правильное решение."],
+    ["C","Сильно реагирую на неуважение, могу защищать свою позицию и болезненно воспринимать критику."],
+    ["D","Предпочитаю взять паузу, отойти от конфликта и самостоятельно всё обдумать."],
+    ["E","Эмоционально вовлекаюсь, хочу немедленно прояснить отношения и получить подтверждение чувств."]
+  ]},
+  { section: "Отношения", title: "Что вам сложнее всего в близости с другим человеком?", options: [
+    ["A","Перестать сомневаться в том, что меня действительно любят и принимают."],
+    ["B","Принять, что другой человек может поступать иначе, чем я считаю правильным."],
+    ["C","Показывать свои слабости и признавать, что мне тоже нужна поддержка."],
+    ["D","Допускать другого человека в своё личное пространство и зависеть от него эмоционально."],
+    ["E","Сохранять ощущение, что я интересна и значима для партнёра, когда проходит первоначальная влюблённость."]
+  ]},
+  { section: "Отношения", title: "Как вы обычно проявляете любовь?", options: [
+    ["A","Забочусь, стараюсь поддерживать и быть рядом, даже когда самой непросто."],
+    ["B","Беру на себя ответственность, помогаю решать проблемы и забочусь о практической стороне жизни."],
+    ["C","Хочу вдохновлять партнёра, горжусь им и жду взаимного признания моих достоинств."],
+    ["D","Уважаю свободу другого человека, проявляю чувства скорее через поступки, чем через постоянное общение."],
+    ["E","Через эмоции, внимание, романтику, нежность и желание проводить много времени вместе."]
+  ]},
+  { section: "Самооценка", title: "Что происходит с вашей самооценкой, когда вас критикуют?", options: [
+    ["A","Начинаю сомневаться в себе и долго прокручиваю сказанное."],
+    ["B","Анализирую замечания, ищу ошибки и думаю, что нужно исправить."],
+    ["C","Чувствую сильное раздражение или стыд, особенно если критика ставит под сомнение мои способности."],
+    ["D","Стараюсь не придавать этому большого значения, хотя могу надолго закрыться от человека."],
+    ["E","Эмоционально реагирую, особенно если критикует тот, чьё мнение для меня важно."]
+  ]},
+  { section: "Самооценка", title: "Когда вы добиваетесь успеха, что для вас наиболее важно?", options: [
+    ["A","Почувствовать, что я справилась и могу собой гордиться, не испытывая вины за свои достижения."],
+    ["B","Убедиться, что всё сделано качественно и я действительно заслужила результат."],
+    ["C","Получить признание, увидеть восхищение и почувствовать, что мои способности заметили."],
+    ["D","Понять, что я реализовала собственную идею и осталась верна себе."],
+    ["E","Разделить радость с другими, получить эмоциональный отклик и почувствовать свою значимость."]
+  ]},
+  { section: "Самооценка", title: "Какая мысль вам наиболее знакома?", options: [
+    ["A","Наверное, я могла бы быть лучше, внимательнее и сделать для других больше."],
+    ["B","Я должна справляться хорошо, иначе это говорит о моей несостоятельности."],
+    ["C","Мне важно доказать, что я чего-то стою и способна на большее."],
+    ["D","Мне сложно объяснить другим, что у меня внутри, и иногда кажется, что меня всё равно не поймут."],
+    ["E","Мне важно чувствовать, что я интересна, привлекательна и эмоционально значима для окружающих."]
+  ]},
+  { section: "Самооценка", title: "В ситуации неопределённости вы чаще всего:", options: [
+    ["A","Начинаю переживать о возможных негативных последствиях и сомневаться в себе."],
+    ["B","Пытаюсь всё спланировать, предусмотреть риски и вернуть ощущение контроля."],
+    ["C","Стараюсь сохранить уверенность в себе и не допустить ситуации, в которой буду выглядеть слабой."],
+    ["D","Отхожу от ситуации, чтобы спокойно подумать самостоятельно."],
+    ["E","Ищу эмоциональную поддержку, обсуждаю происходящее и стараюсь получить отклик от близких."]
+  ]},
+  { section: "Самооценка", title: "Что вам труднее всего принять в себе?", options: [
+    ["A","Свои недостатки, ошибки и то, что я не всегда могу соответствовать ожиданиям."],
+    ["B","Несовершенство, неорганизованность и собственные ошибки."],
+    ["C","Ограничения, неудачи и ситуации, в которых я оказываюсь не такой успешной, как хотелось бы."],
+    ["D","Свою потребность в других людях и эмоциональной близости."],
+    ["E","Свою уязвимость, неуверенность и страх оказаться незаметной или неинтересной."]
+  ]},
+  { section: "Работа и реализация", title: "Что чаще всего мешает вам двигаться к профессиональным целям?", options: [
+    ["A","Сомнения в своих силах, страх ошибиться и ощущение, что я недостаточно хороша."],
+    ["B","Перфекционизм, чрезмерная подготовка и сложности с тем, чтобы вовремя остановиться."],
+    ["C","Страх не добиться значимого результата или оказаться недостаточно успешной."],
+    ["D","Сложности с адаптацией к коллективу и необходимость постоянно взаимодействовать с людьми."],
+    ["E","Потеря интереса, если работа становится однообразной и перестаёт эмоционально увлекать."]
+  ]},
+  { section: "Работа и реализация", title: "Как вы реагируете на замечания руководителя?", options: [
+    ["A","Переживаю, могу воспринимать замечание как подтверждение того, что плохо справляюсь."],
+    ["B","Стараюсь исправить всё до мелочей, иногда даже больше, чем от меня требовали."],
+    ["C","Особенно болезненно воспринимаю критику компетентности и могу чувствовать, что меня не ценят."],
+    ["D","Предпочитаю получить конкретную обратную связь без лишних эмоций и обсуждений."],
+    ["E","Сильно реагирую на тон и отношение руководителя, мне важно чувствовать его расположение."]
+  ]},
+  { section: "Работа и реализация", title: "Какая рабочая ситуация для вас наиболее комфортна?", options: [
+    ["A","Когда я чувствую, что моя работа приносит пользу и помогает другим людям."],
+    ["B","Когда есть понятные задачи, правила, сроки и критерии хорошего результата."],
+    ["C","Когда есть возможность проявить способности, добиться заметного успеха и получить признание."],
+    ["D","Когда мне доверяют самостоятельность, не контролируют каждый шаг и дают возможность работать в собственном ритме."],
+    ["E","Когда есть интересные задачи, общение, новые впечатления и возможность проявлять себя."]
+  ]},
+  { section: "Работа и реализация", title: "Если вы допустили ошибку на работе, что происходит?", options: [
+    ["A","Долго переживаю и могу считать, что подвела других людей."],
+    ["B","Подробно анализирую ошибку и стараюсь сделать так, чтобы она больше не повторилась."],
+    ["C","Мне трудно смириться с тем, что я могла выглядеть некомпетентной."],
+    ["D","Предпочитаю самостоятельно исправить ситуацию и не делать из неё большую проблему."],
+    ["E","Сильно переживаю из-за реакции окружающих и того, какое впечатление обо мне сложилось."]
+  ]},
+  { section: "Работа и реализация", title: "Что для вас означает профессиональная реализация?", options: [
+    ["A","Возможность быть полезной, чувствовать свою нужность и видеть смысл в том, что я делаю."],
+    ["B","Возможность стать компетентным специалистом, достигать мастерства и делать всё качественно."],
+    ["C","Возможность раскрыть потенциал, добиться значимых результатов и доказать себе свои способности."],
+    ["D","Возможность заниматься интересным делом, сохранять независимость и не терять себя в работе."],
+    ["E","Возможность проявлять себя, получать эмоциональную отдачу, быть замеченной и чувствовать интерес к своей деятельности."]
+  ]}
+];
+
+
+const STORAGE_KEY = "character-style-quiz-v2";
+const answers = Array(questions.length).fill(null);
+let currentQuestion = 0;
+const $ = id => document.getElementById(id);
+const styleNames = {A:"Депрессивный",B:"Обсессивный",C:"Нарциссический",D:"Шизоидный",E:"Истерический"};
+const domains = [
+  {name:"Отношения",start:0,end:5},
+  {name:"Самооценка",start:5,end:10},
+  {name:"Работа и реализация",start:10,end:15}
+];
+
+function saveProgress(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({answers,currentQuestion,started:true}));}catch(e){}
+}
+function loadProgress(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+    if(saved&&Array.isArray(saved.answers)&&saved.answers.length===questions.length){
+      saved.answers.forEach((v,i)=>{if(["A","B","C","D","E"].includes(v))answers[i]=v;});
+      currentQuestion=Math.min(Math.max(Number(saved.currentQuestion)||0,0),questions.length-1);
+      if(saved.started){$("welcome").classList.add("hidden");$("quiz").classList.remove("hidden");}
+    }
+  }catch(e){}
+}
+function renderDots(){
+  const root=$("stepDots");root.innerHTML="";
+  questions.forEach((_,i)=>{const dot=document.createElement("span");if(answers[i])dot.classList.add("done");root.appendChild(dot);});
+}
+function renderQuestion(){
+  const q=questions[currentQuestion];
+  $("questionSection").textContent=q.section;
+  $("questionNumber").textContent=`ВОПРОС ${currentQuestion+1} ИЗ ${questions.length}`;
+  $("questionTitle").textContent=q.title;
+  const root=$("answerOptions");root.innerHTML="";
+  q.options.forEach(([letter,labelText])=>{
+    const label=document.createElement("label");label.className="answer";
+    const input=document.createElement("input");input.type="radio";input.name="current-answer";input.value=letter;input.checked=answers[currentQuestion]===letter;
+    input.addEventListener("change",()=>{answers[currentQuestion]=letter;$("nextBtn").disabled=false;$("finishBtn").disabled=false;$("errorMessage").classList.add("hidden");updateProgress();saveProgress();});
+    const mark=document.createElement("span");mark.className="answer-letter";mark.textContent=letter+".";
+    const text=document.createElement("span");text.textContent=labelText;
+    label.append(input,mark,text);root.appendChild(label);
+  });
+  $("backBtn").disabled=currentQuestion===0;
+  $("nextBtn").classList.toggle("hidden",currentQuestion===questions.length-1);
+  $("finishBtn").classList.toggle("hidden",currentQuestion!==questions.length-1);
+  $("nextBtn").disabled=!answers[currentQuestion];
+  $("finishBtn").disabled=!answers[currentQuestion];
+  $("errorMessage").classList.add("hidden");
+  updateProgress();renderDots();
+}
+function updateProgress(){
+  const count=answers.filter(Boolean).length;
+  const pct=Math.round(count/questions.length*100);
+  $("progressText").textContent=`Вопрос ${currentQuestion+1} из ${questions.length}`;
+  $("progressPercent").textContent=`${pct}% отвечено`;
+  $("progressBar").style.width=`${pct}%`;
+  renderDots();
+}
+function moveTo(index){currentQuestion=Math.min(Math.max(index,0),questions.length-1);saveProgress();renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+function startQuiz(){
+  $("welcome").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");
+  saveProgress();renderQuestion();
+}
+function addText(parent,tag,className,text){const el=document.createElement(tag);if(className)el.className=className;el.textContent=text;parent.appendChild(el);return el;}
+function makeStyleCard(letter,rank){
+  const s=styles[letter],card=document.createElement("article");card.className="result-card";
+  addText(card,"div","rank-tag",rank);addText(card,"h3","",s.name);addText(card,"p","focus",s.focus);addText(card,"p","",s.intro);
+  [["В отношениях",s.relationships],["В самооценке",s.self],["В работе",s.work]].forEach(([heading,content])=>{addText(card,"h4","",heading);addText(card,"p","",content);});
+  addText(card,"h4","","С чем можно поработать на первой консультации");const ul=document.createElement("ul");s.consult.forEach(item=>addText(ul,"li","",item));card.appendChild(ul);return card;
+}
+function getDomainLead(domain){
+  const tally={A:0,B:0,C:0,D:0,E:0};
+  answers.slice(domain.start,domain.end).forEach(a=>{if(a)tally[a]++;});
+  const max=Math.max(...Object.values(tally));
+  return {tally,max,leaders:Object.keys(tally).filter(k=>tally[k]===max&&max>0)};
+}
+function makeDomainCard(domain){
+  const {tally,max,leaders}=getDomainLead(domain);const card=document.createElement("div");card.className="domain-card";
+  const top=document.createElement("div");top.className="domain-top";
+  addText(top,"strong","",domain.name);
+  addText(top,"span","",leaders.length?`Чаще всего: ${leaders.map(k=>styleNames[k]).join(" / ")}`:"Нет данных");card.appendChild(top);
+  const bars=document.createElement("div");bars.className="domain-bars";
+  Object.entries(tally).forEach(([letter,value])=>{
+    const row=document.createElement("div");row.className="domain-bar";
+    addText(row,"span","",styleNames[letter]);const track=document.createElement("div");track.className="track";const fill=document.createElement("i");fill.style.width=`${value/5*100}%`;track.appendChild(fill);row.append(track);addText(row,"b","",String(value));bars.appendChild(row);
+  });card.appendChild(bars);
+  if(leaders.length){
+    const selected=[];
+    for(let i=domain.start;i<domain.end;i++)if(leaders.includes(answers[i]))selected.push({question:questions[i],letter:answers[i]});
+    selected.forEach(item=>{
+      const option=item.question.options.find(o=>o[0]===item.letter);
+      const quote=document.createElement("div");quote.className="chosen-answer";
+      addText(quote,"b","",`${styleNames[item.letter]} · ваш выбранный ответ`);
+      addText(quote,"span","",option?option[1]:"");card.appendChild(quote);
+    });
+  }
+  return card;
+}
+function buildPersonalMap(sorted,primaryLetters){
+  const section=document.createElement("section");section.className="result-card";
+  addText(section,"h3","","Как ваши ответы распределились по сферам жизни");
+  addText(section,"p","","Здесь показано, какие варианты вы выбирали в каждом тематическом блоке. Это помогает увидеть не только общий результат, но и контекст, в котором чаще проявлялись разные тенденции.");
+  const grid=document.createElement("div");grid.className="domain-grid";domains.forEach(d=>grid.appendChild(makeDomainCard(d)));section.appendChild(grid);
+  const primary=primaryLetters[0];
+  const relevantDomains=domains.filter(d=>answers.slice(d.start,d.end).includes(primary));
+  const note=document.createElement("div");note.className="reflection";
+  if(relevantDomains.length){
+    const strong=document.createElement("strong");strong.textContent=`Ведущая тенденция ${styles[primary].name.toLowerCase()} встречалась в ваших ответах в следующих темах: `;note.appendChild(strong);
+    note.appendChild(document.createTextNode(relevantDomains.map(d=>d.name.toLowerCase()).join(", ")+". Посмотрите на приведённые выше ответы: они точнее всего показывают, какие именно реакции вы отметили."));
+  }else{note.textContent="Ведущая тенденция определилась по общему количеству ответов, но в отдельных тематических блоках ответы распределились иначе. Это нормально: реакции могут отличаться в зависимости от ситуации.";}
+  section.appendChild(note);return section;
+}
+function showResult(){
+  const missing=answers.findIndex(a=>!a);
+  if(missing!==-1){moveTo(missing);$("errorMessage").classList.remove("hidden");return;}
+  const scores={A:0,B:0,C:0,D:0,E:0};answers.forEach(a=>scores[a]++);
+  const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const highest=sorted[0][1];const primary=sorted.filter(([k,v])=>v===highest);
+  const secondScore=sorted.find(([k,v])=>v<highest)?.[1]??null;
+  const secondary=secondScore===null?[]:sorted.filter(([k,v])=>v===secondScore);
+  const root=$("result");root.innerHTML="";
+  const head=document.createElement("div");head.className="result-hero";
+  addText(head,"p","result-kicker","Ваш результат");
+  addText(head,"h2","",primary.length===1?`Ведущая тенденция — ${styles[primary[0][0]].name.toLowerCase()}`:"В ваших ответах проявилось сочетание ведущих тенденций");
+  addText(head,"p","",primary.length===1?"Этот стиль набрал больше всего баллов. Дополнительные результаты и распределение по сферам помогут точнее рассмотреть вашу картину ответов.":"Несколько стилей набрали одинаковое количество баллов. Не нужно искусственно выбирать только один: в ответах проявилось сочетание тенденций.");
+  const metrics=document.createElement("div");metrics.className="result-grid";
+  const metric1=document.createElement("div");metric1.className="metric";addText(metric1,"span","","Ответов в ведущем стиле");addText(metric1,"strong","",`${highest} из 15`);metrics.appendChild(metric1);
+  const metric2=document.createElement("div");metric2.className="metric";addText(metric2,"span","","Количество выраженных тенденций");addText(metric2,"strong","",`${primary.length}${secondary.length?" + "+secondary.length:""}`);metrics.appendChild(metric2);head.appendChild(metrics);
+  addText(head,"h3","","Распределение ответов по пяти стилям");
+  const list=document.createElement("div");list.className="score-list";
+  sorted.forEach(([letter,score])=>{const row=document.createElement("div");row.className="score-row";addText(row,"span","",styleNames[letter]);const track=document.createElement("div");track.className="score-track";const fill=document.createElement("div");fill.className="score-fill";fill.style.width=`${score/questions.length*100}%`;track.appendChild(fill);row.append(track);addText(row,"span","score-value",String(score));list.appendChild(row);});head.appendChild(list);root.appendChild(head);
+  root.appendChild(buildPersonalMap(sorted,primary.map(x=>x[0])));
+  primary.forEach(([letter])=>root.appendChild(makeStyleCard(letter,primary.length>1?"Ведущая тенденция":"Основной результат")));
+  if(secondary.length){const note=document.createElement("div");note.className="notice";note.textContent="Дополнительная тенденция. Она набрала следующий по величине балл и может дополнять ведущий стиль в других обстоятельствах.";root.appendChild(note);secondary.forEach(([letter])=>root.appendChild(makeStyleCard(letter,"Дополнительная тенденция")));}
+  const consult=document.createElement("section");consult.className="consult";
+  consult.innerHTML=`
+    <h3>Как использовать этот результат?</h3>
+    <p>Посмотрите не только на название ведущего стиля, но и на конкретные ответы, которые вы выбрали. Они описывают ваше собственное восприятие ситуаций в отношениях, самооценке и работе.</p>
+    <p>Один и тот же поступок может иметь разные внутренние причины. Чтобы понять, что происходит именно у вас, важно исследовать конкретные ситуации, мысли, чувства, привычные реакции и опыт, на котором они могли сформироваться.</p>
+    <h3>Хотите разобраться в повторяющихся трудностях?</h3>
+    <p>На консультации мы можем разобрать ситуацию, которая сейчас вас беспокоит, посмотреть, что вы думаете и чувствуете в такие моменты, какие убеждения влияют на ваши реакции и что поддерживает повторяющийся сценарий.</p>
+    <p><strong>Я клинический психолог Марина.</strong> Помогаю разбираться в себе, выстраивать здоровые отношения с собой и окружающими и развивать навыки самостоятельной психологической поддержки.</p>
+    <a class="cta" id="contactLink" href="https://t.me/" target="_blank" rel="noopener">Написать слово «РАЗБОР»</a>
+    <p class="fine-print">Замените https://t.me/ на свою ссылку для записи в Telegram, VK или другую площадку.</p>
+    <p class="fine-print">Результат не является диагнозом, не измеряет уровень личностной организации и не заменяет профессиональную оценку. Он отражает ответы на вопросы этого авторского теста.</p>`;
+  root.appendChild(consult);
+  const actions=document.createElement("div");actions.className="result-actions";
+  const restart=document.createElement("button");restart.className="btn secondary";restart.type="button";restart.textContent="Пройти заново";restart.addEventListener("click",resetQuiz);actions.appendChild(restart);
+  const copy=document.createElement("button");copy.className="btn";copy.type="button";copy.textContent="Скопировать краткий результат";copy.addEventListener("click",()=>{
+    const summary=`Результат теста: ${primary.map(([l])=>styles[l].name).join("; ")}. Дополнительная тенденция: ${secondary.map(([l])=>styles[l].name).join("; ")||"не выделена"}. Баллы: ${sorted.map(([l,v])=>`${styleNames[l]} — ${v}`).join(", ")}.`;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summary).then(()=>{copy.textContent="Скопировано";}).catch(()=>{copy.textContent="Не удалось скопировать";});}else{copy.textContent="Копирование недоступно";}
+  });actions.appendChild(copy);root.appendChild(actions);
+  $("quiz").classList.add("hidden");root.classList.remove("hidden");
+  try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetQuiz(){answers.fill(null);currentQuestion=0;try{localStorage.removeItem(STORAGE_KEY);}catch(e){}$("result").classList.add("hidden");$("result").innerHTML="";$("welcome").classList.remove("hidden");$("quiz").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+
+$("startBtn").addEventListener("click",startQuiz);
+$("backBtn").addEventListener("click",()=>moveTo(currentQuestion-1));
+$("nextBtn").addEventListener("click",()=>{if(!answers[currentQuestion]){$("errorMessage").classList.remove("hidden");return;}moveTo(currentQuestion+1);});
+$("finishBtn").addEventListener("click",showResult);
+loadProgress();
+if(!$("quiz").classList.contains("hidden"))renderQuestion();
+</script>
+</body>
+</html>
